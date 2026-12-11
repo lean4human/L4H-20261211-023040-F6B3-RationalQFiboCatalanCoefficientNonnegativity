@@ -30,11 +30,11 @@
           "Cesar Ceballos",
           "Josef Küstner"
         ],
-        "locator": "Connelly and coauthors, Section 5.3, page 14 for the quotient and page 15 for the paragraph immediately preceding Proposition 5.5 and the sentence introducing Proposition 5.6.",
+        "locator": "Section 4, page 11 for the defining quotient and Proposition 4.2, and page 12 for the unnumbered nonnegativity paragraph following the proof of Proposition 4.2 and for Remark 4.4.",
         "path": "README.md",
-        "prior_credit": "Connelly and coauthors credit Nantel Bergeron, Cesar Ceballos, and Josef Küstner with the nonnegativity conjecture. Bergeron, Ceballos, and Küstner proved integrality, and Connelly and coauthors proved nonnegativity under the corresponding unimodality assumption.",
-        "revision": "e181c0bccb354837d7bd164342e88cf0425a7e20",
-        "sha256": "377f94d6db484b7ac6ba719ac91ddb0a93e99244e6a02fb909c5eb0aff88902c"
+        "prior_credit": "Bergeron, Ceballos, and Küstner report computational evidence for nonnegativity. Proposition 4.2 credits Shu Xiao Li with integrality. Remark 4.4 credits Farid Aliniaeifard with the implication from q-Fibonomial unimodality. Connelly, Ito, Martinez, Shevchenko, and Yang give a proof of the conditional result in Proposition 5.6.",
+        "revision": "db3adc4dc450438d26206c71dda116fb9e7c0e6b",
+        "sha256": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6"
       },
       "state": "preparing",
       "target_digest": "6bef8f54d37687c987b2595a29e19316ab2ad499708be53bcfed8c801b32b820"
