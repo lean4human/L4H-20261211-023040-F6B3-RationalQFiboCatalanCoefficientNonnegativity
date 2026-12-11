@@ -24,6 +24,30 @@
           "value": "猜想询问当最大公因数为一或二时，整系数 q-FiboCatalan 多项式的系数是否全非负。系数非负是把该多项式解释为带权对象生成多项式的必要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The numerator index is positive. A parameter equal to one gives a unit quotient. The pair two and two gives one plus the indeterminate. The auxiliary empty sum is zero and the empty product is one.",
+        "correspondence": {
+          "conclusion": "For every admissible pair, all coefficients of the rational q-FiboCatalan quotient are nonnegative integers.",
+          "correspondence": "A nonzero factorial denominator identifies the quotient by a multiplication identity. The integer polynomial witness must have every coefficient at least zero.",
+          "definitions": "BCK pages 1 to 3 specify the Fibonacci sequence, geometric q-integer sum and q-Fibonacci factorial. The rational quotient is on BCK page 11 and Connelly page 14.",
+          "hypotheses": "Both positive natural parameters must have greatest common divisor one or two, as in BCK Proposition 4.2 and the paragraph that follows it.",
+          "reviewer": "site-review-qpmeH_CpU4Bb_xmE493ZUtwMoRhGQZv-0ToVG0WMKRA",
+          "scope": "The target captures the full algebraic conjecture. BCK Open Problems 4.3 and 5.4 ask for combinatorial interpretations. Connelly Proposition 5.6 establishes the implication from unimodality.",
+          "source_statement": "The unnumbered paragraph after the proof of Proposition 4.2 on BCK page 12 reports computational evidence for coefficient nonnegativity. Connelly page 15 attributes the conjecture to BCK."
+        },
+        "dependencies": "Mathlib supplies the finite sums and products, Fibonacci values, natural greatest common divisor and integer polynomials. The literature results explain the prior evidence for the conjecture.",
+        "domains": "Natural numbers encode both positive parameters and the auxiliary indices. The polynomial coefficients are integers and its variable represents the indeterminate q.",
+        "evidence": {
+          "audit_sha256": "abe308133240674162a152f1457dc2f3cf1ab0e10e5e7646ee500250e3a9882d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "900d0fb7febbd475e88f9d82b25e45c6101c55962a52a698aa04ffe1d5e6dbf4"
+        },
+        "nonvacuity": "Both greatest common divisor alternatives have admissible pairs. Each denominator has constant coefficient one and the coefficient bound ranges over all natural exponents.",
+        "preparer": "site-publication-db3adc4dc450438d26206c71dda116fb9e7c0e6b",
+        "reviewer": "site-review-qpmeH_CpU4Bb_xmE493ZUtwMoRhGQZv-0ToVG0WMKRA",
+        "source_sha256": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6",
+        "target_digest": "6bef8f54d37687c987b2595a29e19316ab2ad499708be53bcfed8c801b32b820"
+      },
       "source": {
         "authors": [
           "Nantel Bergeron",
@@ -36,7 +60,7 @@
         "revision": "db3adc4dc450438d26206c71dda116fb9e7c0e6b",
         "sha256": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6bef8f54d37687c987b2595a29e19316ab2ad499708be53bcfed8c801b32b820"
     }
   }
