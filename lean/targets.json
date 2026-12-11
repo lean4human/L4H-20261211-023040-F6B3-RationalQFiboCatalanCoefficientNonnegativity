@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023040-F6B3-RationalQFiboCatalanCoefficientNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair with $m,n\\in\\mathbb{Z}_{>0}$ and $\\gcd(m,n)\\in\\{1,2\\}$, prove that all coefficients of the rational q-FiboCatalan polynomial below are nonnegative integers.\n\n$$\n\\bigl[\\operatorname{FCat}_{m,n}\\bigr]_q\n=\\frac{[F_{m+n-1}]!_q}{[F_m]!_q\\, [F_n]!_q}.\n$$",
+          "title": "Coefficient nonnegativity of rational q-FiboCatalan polynomials",
+          "value": "The conjecture asks whether the integral q-FiboCatalan polynomial has nonnegative coefficients throughout the range of greatest common divisors one and two. Coefficient nonnegativity is a prerequisite for interpreting it as a generating polynomial of weighted objects."
+        },
+        "zh": {
+          "statement": "对每一组满足 $m,n\\in\\mathbb{Z}_{>0}$ 且 $\\gcd(m,n)\\in\\{1,2\\}$ 的参数，证明下列有理 q-FiboCatalan 多项式的所有系数都是非负整数。\n\n$$\n\\bigl[\\operatorname{FCat}_{m,n}\\bigr]_q\n=\\frac{[F_{m+n-1}]!_q}{[F_m]!_q\\, [F_n]!_q}.\n$$",
+          "title": "有理 q-FiboCatalan 多项式的系数非负性",
+          "value": "猜想询问当最大公因数为一或二时，整系数 q-FiboCatalan 多项式的系数是否全非负。系数非负是把该多项式解释为带权对象生成多项式的必要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nantel Bergeron",
+          "Cesar Ceballos",
+          "Josef Küstner"
+        ],
+        "locator": "Connelly and coauthors, Section 5.3, page 14 for the quotient and page 15 for the paragraph immediately preceding Proposition 5.5 and the sentence introducing Proposition 5.6.",
+        "path": "README.md",
+        "prior_credit": "Connelly and coauthors credit Nantel Bergeron, Cesar Ceballos, and Josef Küstner with the nonnegativity conjecture. Bergeron, Ceballos, and Küstner proved integrality, and Connelly and coauthors proved nonnegativity under the corresponding unimodality assumption.",
+        "revision": "e181c0bccb354837d7bd164342e88cf0425a7e20",
+        "sha256": "377f94d6db484b7ac6ba719ac91ddb0a93e99244e6a02fb909c5eb0aff88902c"
+      },
+      "state": "preparing",
+      "target_digest": "6bef8f54d37687c987b2595a29e19316ab2ad499708be53bcfed8c801b32b820"
+    }
+  }
 }
