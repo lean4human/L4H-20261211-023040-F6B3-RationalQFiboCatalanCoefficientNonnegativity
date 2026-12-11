@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the Fibonacci numbers with $F_0=0$, $F_1=1$, and $F_{t+2}=F_{t+1}+F_t$ for $t\\ge 0$.",
+      "id": "fibonacci-indices",
+      "lean_fragment": "Nat.fib (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[s]_q=\\sum_{j=0}^{s-1}q^j$",
+      "id": "q-integer",
+      "lean_fragment": "Finset.sum (Finset.range length) (fun j => (Polynomial.X : Polynomial ℤ) ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[F_t]!_q=\\prod_{i=1}^t[F_i]_q$, with the empty sum and product taken to be zero and one, respectively.",
+      "id": "q-fibonacci-factorial",
+      "lean_fragment": "Finset.prod (Finset.range index) (fun j => qInteger (Nat.fib (j + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair with $m,n\\in\\mathbb{Z}_{>0}$ and $\\gcd(m,n)\\in\\{1,2\\}$",
+      "id": "positive-parameters-and-gcd",
+      "lean_fragment": "∀ m n : ℕ, 0 < m → 0 < n → (Nat.gcd m n = 1 ∨ Nat.gcd m n = 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl[\\operatorname{FCat}_{m,n}\\bigr]_q\n=\\frac{[F_{m+n-1}]!_q}{[F_m]!_q\\, [F_n]!_q}.",
+      "id": "quotient-identity",
+      "lean_fragment": "p * (qFibFactorial m * qFibFactorial n) = qFibFactorial (m + n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that all coefficients of the rational q-FiboCatalan polynomial below are nonnegative integers.",
+      "id": "coefficient-nonnegativity",
+      "lean_fragment": "∃ p : Polynomial ℤ,\n      (∀ j : ℕ, 0 ≤ p.coeff j) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db3adc4dc450438d26206c71dda116fb9e7c0e6b",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every coefficient is a nonnegative integer for every pair of positive indices whose greatest common divisor is one or two. It expresses the factorial quotient by a multiplication identity over integer polynomials.",
+      "credit": "Nantel Bergeron, Cesar Ceballos, and Josef Küstner reported computational evidence for the conjecture. They credit Shu Xiao Li with the integrality proof and Farid Aliniaeifard with the implication from q-Fibonomial unimodality. Brendan B. Connelly, Ezekiel Ito, Thomas C. Martinez, Olha Shevchenko, and Kacey Yang restated the conjecture and proved the conditional implication.",
+      "motivation": "Coefficient nonnegativity is necessary for interpreting these rational q-FiboCatalan polynomials as generating polynomials for weighted objects.",
+      "statement": "For every pair with $m,n\\in\\mathbb{Z}_{>0}$ and $\\gcd(m,n)\\in\\{1,2\\}$, prove that all coefficients of the rational q-FiboCatalan polynomial below are nonnegative integers.\n\n$$\n\\bigl[\\operatorname{FCat}_{m,n}\\bigr]_q\n=\\frac{[F_{m+n-1}]!_q}{[F_m]!_q\\, [F_n]!_q}.\n$$",
+      "title": "Coefficient nonnegativity of rational q-FiboCatalan polynomials"
+    },
+    "zh": {
+      "contribution": "题目询问任意一对最大公因数为一或二的正整数下标所对应的多项式，其所有系数是否均为非负整数。形式化用整系数多项式的乘积等式刻画阶乘商。",
+      "credit": "Nantel Bergeron、Cesar Ceballos 和 Josef Küstner 报告了支持猜想的计算证据。他们将整系数性的证明归功于 Shu Xiao Li，将从 q-Fibonomial 单峰性推出系数非负性的结论归功于 Farid Aliniaeifard。Brendan B. Connelly、Ezekiel Ito、Thomas C. Martinez、Olha Shevchenko 和 Kacey Yang 转述了猜想，并证明了该条件推论。",
+      "motivation": "系数非负性是把这些有理 q-FiboCatalan 多项式解释为带权对象生成多项式的必要条件。",
+      "statement": "对每一组满足 $m,n\\in\\mathbb{Z}_{>0}$ 且 $\\gcd(m,n)\\in\\{1,2\\}$ 的参数，证明下列有理 q-FiboCatalan 多项式的所有系数都是非负整数。\n\n$$\n\\bigl[\\operatorname{FCat}_{m,n}\\bigr]_q\n=\\frac{[F_{m+n-1}]!_q}{[F_m]!_q\\, [F_n]!_q}.\n$$",
+      "title": "有理 q-FiboCatalan 多项式的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023040-F6B3-RationalQFiboCatalanCoefficientNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The numerator index is positive. A parameter equal to one gives a unit quotient. The pair two and two gives one plus the indeterminate. The auxiliary empty sum is zero and the empty product is one.",
+    "correspondence": {
+      "conclusion": "For every admissible pair, all coefficients of the rational q-FiboCatalan quotient are nonnegative integers.",
+      "correspondence": "A nonzero factorial denominator identifies the quotient by a multiplication identity. The integer polynomial witness must have every coefficient at least zero.",
+      "definitions": "BCK pages 1 to 3 specify the Fibonacci sequence, geometric q-integer sum and q-Fibonacci factorial. The rational quotient is on BCK page 11 and Connelly page 14.",
+      "hypotheses": "Both positive natural parameters must have greatest common divisor one or two, as in BCK Proposition 4.2 and the paragraph that follows it.",
+      "reviewer": "site-review-qpmeH_CpU4Bb_xmE493ZUtwMoRhGQZv-0ToVG0WMKRA",
+      "scope": "The target captures the full algebraic conjecture. BCK Open Problems 4.3 and 5.4 ask for combinatorial interpretations. Connelly Proposition 5.6 establishes the implication from unimodality.",
+      "source_statement": "The unnumbered paragraph after the proof of Proposition 4.2 on BCK page 12 reports computational evidence for coefficient nonnegativity. Connelly page 15 attributes the conjecture to BCK."
+    },
+    "dependencies": "Mathlib supplies the finite sums and products, Fibonacci values, natural greatest common divisor and integer polynomials. The literature results explain the prior evidence for the conjecture.",
+    "domains": "Natural numbers encode both positive parameters and the auxiliary indices. The polynomial coefficients are integers and its variable represents the indeterminate q.",
+    "nonvacuity": "Both greatest common divisor alternatives have admissible pairs. Each denominator has constant coefficient one and the coefficient bound ranges over all natural exponents.",
+    "preparer": "site-publication-db3adc4dc450438d26206c71dda116fb9e7c0e6b",
+    "reviewer": "site-review-qpmeH_CpU4Bb_xmE493ZUtwMoRhGQZv-0ToVG0WMKRA",
+    "source_sha256": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6",
+    "target_digest": "6bef8f54d37687c987b2595a29e19316ab2ad499708be53bcfed8c801b32b820"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nantel Bergeron",
+      "Cesar Ceballos",
+      "Josef Küstner"
+    ],
+    "locator": "Section 4, page 11 for the defining quotient and Proposition 4.2, and page 12 for the unnumbered nonnegativity paragraph following the proof of Proposition 4.2 and for Remark 4.4.",
+    "path": "README.md",
+    "prior_credit": "Bergeron, Ceballos, and Küstner report computational evidence for nonnegativity. Proposition 4.2 credits Shu Xiao Li with integrality. Remark 4.4 credits Farid Aliniaeifard with the implication from q-Fibonomial unimodality. Connelly, Ito, Martinez, Shevchenko, and Yang give a proof of the conditional result in Proposition 5.6.",
+    "revision": "db3adc4dc450438d26206c71dda116fb9e7c0e6b",
+    "sha256": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6"
+  },
+  "source_digest": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6",
+  "sources": {
+    "README.md": {
+      "sha256": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let qInteger (length : ℕ) : Polynomial ℤ :=\n    Finset.sum (Finset.range length) (fun j => (Polynomial.X : Polynomial ℤ) ^ j)\n  let qFibFactorial (index : ℕ) : Polynomial ℤ :=\n    Finset.prod (Finset.range index) (fun j => qInteger (Nat.fib (j + 1)))\n  ∀ m n : ℕ, 0 < m → 0 < n → (Nat.gcd m n = 1 ∨ Nat.gcd m n = 2) →\n    ∃ p : Polynomial ℤ,\n      (∀ j : ℕ, 0 ≤ p.coeff j) ∧\n        p * (qFibFactorial m * qFibFactorial n) = qFibFactorial (m + n - 1)\n",
+    "state": "preparing",
+    "target_digest": "6bef8f54d37687c987b2595a29e19316ab2ad499708be53bcfed8c801b32b820"
+  },
+  "target_id": "proposition"
+}

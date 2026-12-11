@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first two positive Fibonacci values are one. The factorial at index zero takes no factors.",
+      "clause": "fibonacci-indices",
+      "conclusion": "The lengths entering the local q-integer sum are the required successive Fibonacci values.",
+      "definitions": "Nat.fib starts at zero and one and adds two successive terms to define the next term.",
+      "dependencies": "Nat.fib implements the sequence defined on BCK page 1 and Connelly page 2.",
+      "hypotheses": "Factorial indices are natural. Each accessed Fibonacci index is one plus a natural range index.",
+      "nonvacuity": "Whenever the product takes a factor, its positive Fibonacci index gives a positive q-integer length.",
+      "quantifiers": "The recurrence is specified at every natural index, and the product uses Fibonacci values only at positive indices.",
+      "scope_and_credit": "The classical Fibonacci sequence occurs in the original quotient of Bergeron, Ceballos, and Küstner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero yields the empty sum zero, and length one gives the constant polynomial one.",
+      "clause": "q-integer",
+      "conclusion": "The resulting q-integer is the geometric sum with exponents zero through length minus one.",
+      "definitions": "The sum starts at the zeroth power of the polynomial indeterminate over the integers.",
+      "dependencies": "Mathlib finite sums, ranges and powers of Polynomial.X express the geometric sum on BCK page 2.",
+      "hypotheses": "The auxiliary definition accepts natural lengths. Each factor used by the target has positive length.",
+      "nonvacuity": "A positive length includes exponent zero exactly once, giving constant coefficient one.",
+      "quantifiers": "For each natural length, the range contains all natural exponents strictly below that length.",
+      "scope_and_credit": "The manuscript extends the source convention to length zero by assigning the empty sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives one, and indices one and two multiply factors that are each one.",
+      "clause": "q-fibonacci-factorial",
+      "conclusion": "The result is the q-Fibonacci factorial over integer polynomials as specified on BCK page 3.",
+      "definitions": "The product takes the q-integer of the Fibonacci value at each of those factor indices.",
+      "dependencies": "The product uses Nat.fib, the local q-integer and finite multiplication in the integer polynomial ring.",
+      "hypotheses": "The auxiliary product accepts index zero. The admissible parameter pairs use positive factorial indices.",
+      "nonvacuity": "Every factor has constant coefficient one, so every factorial polynomial has constant coefficient one.",
+      "quantifiers": "Adding one to the range index visits every integer from one through the factorial index exactly once.",
+      "scope_and_credit": "The factorial convention is used in BCK Section 4 and repeated in the Connelly definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator index stays positive. Zero parameters and greatest common divisors above two are outside the domain.",
+      "clause": "positive-parameters-and-gcd",
+      "conclusion": "The witness is required for every pair satisfying these positivity and greatest common divisor conditions.",
+      "definitions": "Natural greatest common divisor agrees with integer greatest common divisor on the positive domain.",
+      "dependencies": "The positivity tests and Nat.gcd express the BCK positive-natural convention on page 2 and Proposition 4.2.",
+      "hypotheses": "Both indices must be positive and either greatest common divisor alternative is sufficient.",
+      "nonvacuity": "The pair one and one satisfies the coprime branch and the pair two and two satisfies the other branch.",
+      "quantifiers": "Both parameters are universally quantified and the two strict inequalities express positivity.",
+      "scope_and_credit": "The frozen range is the one inherited by the nonnegativity paragraph and made explicit in Connelly Proposition 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either parameter is one, its factorial is one and the other factorial equals the numerator.",
+      "clause": "quotient-identity",
+      "conclusion": "Multiplying the witness by the denominator gives the numerator, which identifies it with the source rational quotient.",
+      "definitions": "The numerator uses the sum of the parameters minus one, and each denominator factor uses one parameter.",
+      "dependencies": "The equivalence uses the embedding of integer polynomials into rational functions and the nonzero denominator.",
+      "hypotheses": "Positivity makes the shifted natural index exact and ensures that every factor has positive length.",
+      "nonvacuity": "The denominator has constant coefficient one, so division in the rational-function field is well-defined and the witness is unique.",
+      "quantifiers": "For each admissible pair, the identity uses the same polynomial witness as the coefficient bound.",
+      "scope_and_credit": "The identity uses the q-FiboCatalan quotient on BCK page 11 and Connelly page 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficients outside the polynomial support are zero, and the pair two and two gives one plus the indeterminate.",
+      "clause": "coefficient-nonnegativity",
+      "conclusion": "Every coefficient of the polynomial determined by the quotient identity is at least zero.",
+      "definitions": "The polynomial type enforces integer coefficients and their order compares each coefficient to zero.",
+      "dependencies": "Mathlib provides integer polynomials and coefficients. BCK Proposition 4.2 gives integrality and Connelly Proposition 5.6 gives conditional nonnegativity.",
+      "hypotheses": "Positivity and the greatest common divisor alternatives are the full parameter hypotheses for the conjecture.",
+      "nonvacuity": "Both sides of the quotient have factorial products with constant coefficient one, so the witness must also have constant coefficient one.",
+      "quantifiers": "An integer polynomial witness exists for every admissible pair and the bound covers every natural coefficient index.",
+      "scope_and_credit": "BCK reports the computational evidence, credits Shu Xiao Li for integrality and credits Farid Aliniaeifard for the implication from unimodality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "900d0fb7febbd475e88f9d82b25e45c6101c55962a52a698aa04ffe1d5e6dbf4",
+  "repository": "lean4human/L4H-20261211-023040-F6B3-RationalQFiboCatalanCoefficientNonnegativity",
+  "reviewer_operation": "site-review-qpmeH_CpU4Bb_xmE493ZUtwMoRhGQZv-0ToVG0WMKRA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The BCK page 12 paragraph concerns nonnegative integer coefficients of the polynomials just identified in Proposition 4.2. The positive-natural convention on page 2 and the quotient on page 11 fix the domain and the polynomial. The six clauses cover the Fibonacci recurrence, geometric sum, factorial indexing, positivity and greatest common divisor restrictions, exact quotient identity, and the bound on all coefficients. Connelly page 15 corroborates the attribution and gives a separate implication assuming unimodality. The BCK requests for combinatorial interpretations are independent of the frozen algebraic statement.",
+  "source_digest": "ed1f6bff77f966baf75a0099609c9624bf4a213ca4b1c5a6cbb0b73596d57cb6",
+  "target_id": "proposition"
+}
